@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eket Clicker — Галерея</title>
+<style>
+:root{color-scheme:dark;--bg:#07120f;--panel:#10231b;--gold:#d8bd79;--muted:#a9b8ad}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,#1a3428 0,#07120f 58%);color:#f0e7ce;font-family:Georgia,serif}
+header{padding:54px 22px 30px;text-align:center}
+.kicker{color:var(--gold);letter-spacing:.28em;text-transform:uppercase;font:11px Arial,sans-serif}
+h1{font-size:clamp(34px,7vw,62px);font-weight:500;letter-spacing:.08em;margin:15px 0}
+header p{color:var(--muted);line-height:1.7;max-width:620px;margin:0 auto}
+main{width:min(1120px,calc(100% - 32px));margin:0 auto 70px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+figure{margin:0;position:relative;overflow:hidden;border:1px solid #88794f;border-radius:13px;background:var(--panel);box-shadow:0 16px 45px #0006}
+figure:first-child{grid-column:1/-1}
+figure img{display:block;width:100%;height:100%;max-height:680px;object-fit:contain;background:#050b08;cursor:zoom-in}
+figure:first-child img{max-height:720px}
+figcaption{padding:17px 19px 19px;border-top:1px solid #88794f}
+small{display:block;color:var(--gold);font:10px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;margin-bottom:8px}
+h2{font-size:22px;font-weight:500;margin:0 0 7px}
+figcaption p{margin:0;color:var(--muted);font-size:14px;line-height:1.55}
+footer{text-align:center;color:#83948a;padding:0 20px 35px;font:11px Arial,sans-serif;letter-spacing:.12em}
+.viewer{position:fixed;inset:0;background:#000e;display:none;place-items:center;padding:18px;z-index:5}
+.viewer.open{display:grid}.viewer img{max-width:100%;max-height:92vh;object-fit:contain}
+.viewer button{position:absolute;top:15px;right:18px;border:1px solid var(--gold);background:#10231b;color:#f0e7ce;border-radius:50%;width:44px;height:44px;font-size:25px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}figure:first-child{grid-column:auto}header{padding-top:38px}h2{font-size:20px}}
+</style>
+</head>
+<body>
+<header>
+<div class="kicker">Хроники Экетории</div>
+<h1>Галерея Eket Clicker</h1>
+<p>Первые страницы большого приключения: сражения, карта мира, развитие героя и путь в Экеторию.</p>
+</header>
+<main><section class="grid">
+<figure><img src="IMG_0462.png" alt="Герой сражается с гоблином" loading="lazy"><figcaption><small>01 / Игровой процесс</small><h2>Первое сражение</h2><p>Герой вступает в бой с гоблином среди древних лесных руин. Здесь начинается его путь.</p></figcaption></figure>
+<figure><img src="IMG_0463.png" alt="Карта мира Экетории" loading="lazy"><figcaption><small>02 / Исследование</small><h2>Карта Экетории</h2><p>Зелёный лес, Морозные горы, деревня авантюристов и таинственное подземелье — выбирай направление путешествия.</p></figcaption></figure>
+<figure><img src="IMG_0464.png" alt="Характеристики героя" loading="lazy"><figcaption><small>03 / Развитие героя</small><h2>Сила персонажа</h2><p>Распределяй очки характеристик, усиливай здоровье, урон, ловкость и защиту.</p></figcaption></figure>
+<figure><img src="IMG_0465.png" alt="Магазин улучшений" loading="lazy"><figcaption><small>04 / Прокачка</small><h2>Магазин улучшений</h2><p>Покупай постоянные улучшения и постепенно превращай героя в настоящую легенду.</p></figcaption></figure>
+<figure><img src="IMG_0454.png" alt="Экран входа и регистрации" loading="lazy"><figcaption><small>05 / Начало пути</small><h2>Вход в Экеторию</h2><p>Создай аккаунт или войди в существующий, чтобы продолжить своё приключение.</p></figcaption></figure>
+</section></main>
+<footer>EKET CLICKER · ПРИКЛЮЧЕНИЕ ПРОДОЛЖАЕТСЯ</footer>
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Просмотр изображения"><button id="close" aria-label="Закрыть">×</button><img id="large" alt=""></div>
+<script>
+const viewer=document.getElementById('viewer'),large=document.getElementById('large');
+document.querySelectorAll('figure img').forEach(img=>img.addEventListener('click',()=>{large.src=img.src;large.alt=img.alt;viewer.classList.add('open')}));
+function closeViewer(){viewer.classList.remove('open');large.removeAttribute('src')}
+document.getElementById('close').addEventListener('click',closeViewer);
+viewer.addEventListener('click',e=>{if(e.target===viewer)closeViewer()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeViewer()});
+</script>
+</body>
+</html>
